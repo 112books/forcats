@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Forçats">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Forçats: quadern de revelats de negatiu amb cronòmetre i sons per a la cambra fosca.">
+<title>Forçats</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icones/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icones/favicon-48.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="icones/icona-180.png">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body>
+
+<noscript>
+  <p class="sense-js">Forçats necessita JavaScript activat per funcionar.</p>
+</noscript>
+
+<div id="aplicacio">
+  <header id="capcalera">
+    <div class="marca">
+      <img class="marca-logo" src="icones/logo.svg" width="30" height="30" alt="">
+      <h1>Forçats<span class="subtitol"> — Receptari de fórmules per revelar els nostres rodets de pel·lícula</span></h1>
+    </div>
+    <div class="accions">
+      <button type="button" class="boto" id="connexio">Connexió</button>
+    </div>
+  </header>
+  <div class="estat-sync" id="estat-sync" role="status"></div>
+  <main id="contingut"></main>
+  <footer id="peu"><a href="https://linuxbcn.com/ca/projectes/forcats/" target="_blank" rel="noopener">Powered by LinuxBCN.com</a></footer>
+</div>
+
+<script src="js/cadena.js"></script>
+<script src="js/cronometre.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/vigilancia.js"></script>
+<script src="js/dades.js"></script>
+<script src="js/github.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/magatzem.js"></script>
+<script src="js/enllac.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

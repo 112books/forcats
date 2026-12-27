@@ -1,0 +1,9 @@
+# Fitxers del sistema
+.DS_Store
+*.swp
+
+# Script local de deploy (conte el host del servidor)
+eines/*.local.sh
+
+# Estat local del pont de Telegram
+.tgb/

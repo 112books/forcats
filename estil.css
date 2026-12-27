@@ -1,0 +1,274 @@
+/* Forçats - fulla d'estil
+   ------------------------------------------------------------------
+   Interficie de cambra fosca: nomes negre i vermell (llum de seguretat).
+   Compatible amb iOS 9 / iPads i iPhones vells:
+     - sense variables CSS, sense display:grid, sense gap en flex
+     - tot amb display:flex i marges
+   Paleta:
+     negre       #000000   fons
+     panel       #140303   superfice de les fitxes
+     vora        #5c1310   marcs
+     vermell     #ff3b30   xifres i elements actius
+     vermell clar #ff6b60  text
+     vermell fosc #9a2b24  titols petits
+   ------------------------------------------------------------------ */
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(255, 59, 48, 0.18);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: #ff6b60;
+}
+
+body {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+#aplicacio {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 8px 14px 30px 14px;
+}
+
+/* ---------- Capcalera ---------- */
+
+#capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 4px 0 2px 0;
+}
+
+h1 {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a2b24;
+  margin: 0;
+  font-weight: 600;
+}
+
+.boto-icona {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #c23b32;
+  line-height: 0;
+  cursor: pointer;
+}
+.boto-icona:active { background: #1a0505; }
+.boto-icona svg { vertical-align: middle; }
+
+/* ---------- Components base ---------- */
+
+.panell {
+  background: #140303;
+  border: 1px solid #5c1310;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.amagat { display: none !important; }
+
+/* ---------- Barra, botons i formularis ---------- */
+
+#capcalera .accions { display: -webkit-flex; display: flex; }
+
+.estat-sync {
+  min-height: 18px;
+  margin: 2px 0 6px 0;
+  font-size: 12px;
+  color: #9a2b24;
+}
+
+.boto {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0 8px 8px 0;
+  padding: 0 16px;
+  border: 1px solid #5c1310;
+  border-radius: 10px;
+  background: #140303;
+  color: #ff6b60;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.boto:active { background: #1a0505; }
+.boto.primari { border-color: #ff3b30; color: #ff3b30; font-weight: 700; }
+
+label {
+  display: block;
+  margin: 10px 0 4px 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a2b24;
+}
+
+input, select, textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: text;
+  user-select: text;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #5c1310;
+  border-radius: 10px;
+  background: #000000;
+  color: #ff6b60;
+  font-family: inherit;
+  font-size: 16px;
+}
+textarea { min-height: 88px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: #ff3b30; }
+
+.fila { display: -webkit-flex; display: flex; }
+.fila > div { -webkit-flex: 1; flex: 1; margin-right: 8px; }
+.fila > div:last-child { margin-right: 0; }
+
+.targeta {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #ff6b60;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.targeta:active { background: #1a0505; }
+.targeta .titol { font-size: 17px; font-weight: 700; color: #ff3b30; }
+.targeta .detall { margin-top: 4px; font-size: 13px; color: #c23b32; }
+.etiqueta {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1px solid #5c1310;
+  border-radius: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a2b24;
+}
+.etiqueta.provat { border-color: #ff3b30; color: #ff3b30; }
+
+.errors { margin: 8px 0; color: #ff3b30; font-size: 14px; }
+.buit { margin: 24px 0; text-align: center; color: #9a2b24; }
+
+/* Placeholders i controls natius en vermell (res de gris ni blanc) */
+::-webkit-input-placeholder { color: #9a2b24; opacity: 1; }
+::-moz-placeholder { color: #9a2b24; opacity: 1; }
+::placeholder { color: #9a2b24; opacity: 1; }
+input[type=number] { -moz-appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- Mode revelat ---------- */
+
+.revelat { text-align: center; }
+.etiqueta-pas {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c23b32;
+  min-height: 18px;
+}
+.temps-gran {
+  margin: 4px 0 10px 0;
+  font-size: 26vmin;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ff3b30;
+  text-shadow: 0 0 26px rgba(255, 59, 48, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) { .temps-gran { font-size: 200px; } }
+.text-pas { min-height: 40px; font-size: 16px; color: #ff6b60; }
+.info-fitxa { margin-top: 10px; font-size: 12px; color: #9a2b24; }
+
+/* ---------- Marca ---------- */
+.marca { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-width: 0; -webkit-flex: 1 1 auto; flex: 1 1 auto; padding-right: 10px; }
+.marca h1 { min-width: 0; line-height: 1.5; }
+.marca-logo { -webkit-flex: none; flex: none; }
+.subtitol { font-size: 11px; letter-spacing: 0.01em; text-transform: none; font-weight: 400; color: #7a2420; }
+.marca-logo { display: block; margin: 0 10px 0 0; }
+
+.sense-js { padding: 14px; color: #ff6b60; }
+
+/* ---------- Peu ---------- */
+#peu { margin: 28px 0 8px 0; text-align: center; }
+#peu a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  padding: 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #9a2b24;
+}
+#peu a:active { color: #ff6b60; }
+
+/* ---------- Comentaris i passos forcats ---------- */
+.comentari { border-top: 1px solid #5c1310; padding: 10px 0 2px 0; }
+.comentari .data { font-size: 12px; letter-spacing: 0.1em; color: #9a2b24; }
+.comentari .text-comentari { margin: 4px 0 6px 0; white-space: pre-wrap; color: #ff6b60; word-wrap: break-word; }
+.etiqueta.forcat { border-color: #c23b32; color: #c23b32; margin-left: 6px; }
+.info-forcat { min-height: 18px; margin: 4px 0 0 0; font-size: 13px; letter-spacing: 0.06em; color: #c23b32; }
+
+/* ---------- QR de configuracio ---------- */
+#qr { max-width: 300px; margin: 14px auto 6px auto; padding: 0; line-height: 0; }
+#qr svg { display: block; width: 100%; height: auto; }
+.avis { margin: 8px 0 0 0; font-size: 13px; letter-spacing: 0.04em; color: #c23b32; }
+
+/* Titols dins dels panells (comentaris, confirmacio de connexio) amb l'estil de les etiquetes */
+.panell h2 {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a2b24;
+  font-weight: 600;
+  margin: 2px 0 12px 0;
+}
+#avis-local .avis { margin: 0 0 12px 0; line-height: 1.5; }
