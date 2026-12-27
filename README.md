@@ -14,7 +14,11 @@ Aplicació web instal·lable (PWA) feta amb HTML, CSS i JavaScript sense cap dep
 ni cap servidor. Funciona sense connexió un cop carregada.
 
 - Aplicació: <https://forcats.linuxbcn.com/>
-- Fitxa del projecte: <https://linuxbcn.com/ca/projectes/forcats/>
+- Fitxa del projecte (LinuxBCN): <https://linuxbcn.com/ca/projectes/forcats/>
+- Codi font: <https://github.com/112books/forcats>
+
+És un projecte de [LinuxBCN](https://linuxbcn.com/), publicat com a programari lliure amb
+llicència MIT.
 
 ## Per què
 
@@ -47,17 +51,41 @@ experimentacions, ben ordenades, perquè no es perdin.
 
 ## Sincronitzar les receptes entre aparells
 
-Les fitxes viuen en un **repositori privat de GitHub** (per defecte
-`112books/forcats-dades`, fitxer `forcats.json`), de manera que no cal cap servidor
-propi: l'app parla directament amb l'API de continguts de GitHub.
-
-A la pantalla de connexió hi poses propietari, repo i un **token** amb accés a aquell
-repo. El token es desa al navegador i, per passar la configuració a un altre aparell, es
-pot generar un **QR** que el porta dins el fragment de la URL (`#cfg=...`): el fragment
-no s'envia mai a cap servidor.
+Les fitxes viuen en un **repositori privat de GitHub teu** (fitxer `forcats.json`), de
+manera que no cal cap servidor propi: l'app parla directament amb l'API de continguts de
+GitHub.
 
 La sincronització és: llegir condicional (ETag) → fusionar → desar en local (IndexedDB) →
 pujar si cal. Els errors de xarxa no perden res: es queda el que hi ha en local.
+
+### Manual: crear el token i connectar les receptes
+
+1. **Crea un repo per a les receptes.** A GitHub, *New repository*, nom p. ex.
+   `forcats-dades`, marca **Private** i crea'l buit: no cal cap fitxer, l'app hi farà el
+   `forcats.json` la primera vegada que desis una fitxa.
+2. **Crea el token.** A GitHub: *Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token*.
+   - *Token name*: `forcats`
+   - *Expiration*: la que vulguis (un any, per exemple; quan caduqui cal repetir el pas)
+   - *Repository access*: **Only select repositories** → el repo de les receptes
+   - *Repository permissions* → **Contents: Read and write** (la resta queda per defecte)
+3. **Copia el token** (`github_pat_…`): només es mostra una vegada.
+4. **Enganxa'l a l'app.** Prem **Connexió** i omple **Propietari de GitHub** (el teu
+   usuari), **Repo privat** (el nom del repo de dades) i **Token**. Prem **Desa i
+   sincronitza**.
+5. **Altres aparells.** Al mateix panell, **Mostra el QR per a un altre aparell** dona un
+   QR amb la configuració (propietari, repo i token dins el fragment `#cfg=…`, que el
+   navegador no envia mai a cap servidor). Escaneja'l amb la càmera de l'altre aparell i
+   accepta. El QR conté el token: no el comparteixis ni en facis captures.
+
+Si surt **«GitHub no accepta el token»**, el token ha caducat o està mal copiat: genera'n
+un de nou i torna'l a enganxar. Si surt **«No trobo el repo…»**, revisa el nom del repo i
+que el token tingui accés a aquell repo.
+
+El token es desa **en aquest navegador** i no passa per cap servidor. Es pot revocar quan
+vulguis des de GitHub (*Settings → Developer settings*); llavors l'app deixa de
+sincronitzar fins que n'hi posis un de nou. Sense connexió, l'app continua funcionant en
+aquest aparell i pots fer còpies amb **Exporta JSON** i importar-les.
 
 ## Privacitat
 
