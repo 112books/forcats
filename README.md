@@ -117,6 +117,8 @@ js/
   enllac.js         enllaç de configuració per al QR (`#cfg=...`)
   qr.js             generador de QR propi, sense dependències
   vigilancia.js     pantalla sempre encesa mentre es revela
+eines/
+  publica.sh        puja l'app a un servidor per rsync
 ```
 
 Les mòduls de `js/` són *globals* (res de mòduls ni empaquetadors) i les peces de
@@ -137,6 +139,18 @@ Per provar el service worker cal `localhost` o HTTPS.
 L'app no té cap pas de compilació: els fitxers d'aquest repo es pengen tal qual en un
 directori del servidor web (a LinuxBCN, `www/forcats/`), que queda exclòs de la
 sincronització del web principal.
+
+Hi ha un script per fer-ho per `rsync`:
+
+```bash
+eines/publica.sh usuari@host:/ruta/al/directori            # publica-hi l'app
+eines/publica.sh usuari@host:/ruta/al/directori --dry-run  # mira què faria
+```
+
+Només envia el que cal per fer servir l'app (`index.html`, `estil.css`, `manifest.json`,
+`sw.js`, `favicon.ico`, `js/` i `icones/`); no puja el `.git`, ni `eines/`, ni els
+docs, ni les proves. Els dos directoris es sincronitzen amb `--delete`, així que el repo
+manada: el que ja no hi és no queda penjat al servidor.
 
 ## Llicència
 
