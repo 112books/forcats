@@ -24,7 +24,7 @@ fitxer són les convencions per tocar el codi sense trencar res.
 |---|---|
 | `index.html` | L'esquelet: capçalera, `<main>` buit que omple `app.js` i peu amb la signatura |
 | `estil.css` | Tot l'estil, amb variables CSS. Interfície negra i vermella |
-| `js/app.js` | La interfície: llista de fitxes, fitxa, connexion i pantalla de revelat |
+| `js/app.js` | La interfície: la llista de fitxes, la fitxa, la connexió i la pantalla de revelat |
 | `js/cadena.js` | La cadena de passos del revelat i el calendari dels avisos sonors |
 | `js/cronometre.js` | El comptador: tot es calcula a partir de l'hora, mai amb comptadors |
 | `js/dades.js` | El model de fitxa i la fusió de dues llistes |
@@ -44,7 +44,7 @@ fitxer són les convencions per tocar el codi sense trencar res.
 - Els mòduls de lògica pura (`cadena`, `cronometre`, `dades`, `enllac`, `sync`, `qr`) no
   toquen el DOM i reben per paràmetre el que necessiten, així es poden provar amb Node sense
   navegador. Mantén-ho així: si una funció necessita el DOM, va a `app.js`.
-- Els sons i la vigilància són copies del rellotge de laboratori: dos camins, un de modern i
+- Els sons i la vigilància són còpies del rellotge de laboratori: dos camins, un de modern i
   un de reserva. Si toques un, comprova l'altre.
 - Per provar-ho en local cal un servidor estàtic (`python3 -m http.server 8080` i obre
   `http://localhost:8080`): el service worker i IndexedDB no funcionen amb `file://`.
