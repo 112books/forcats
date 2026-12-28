@@ -35,6 +35,7 @@ fitxer són les convencions per tocar el codi sense trencar res.
 | `js/qr.js` | Generador de codis QR propi, sense dependències |
 | `js/sons.js` | El motor de so: Web Audio i, si no n'hi ha, un WAV incrustat |
 | `js/vigilancia.js` | Mantenir la pantalla encesa mentre es revela |
+| `js/textos.js` | Els textos de la interfície: el diccionari anglès i `Textos.t()` |
 | `sw.js` | El service worker: l'app funciona sense connexió |
 
 ## En tocar el codi
@@ -53,20 +54,20 @@ fitxer són les convencions per tocar el codi sense trencar res.
 
 ## Traduccions
 
-Ara mateix l'app és només en català: els textos són dins `index.html` i, sobretot, dins
-`js/app.js`. No hi ha cap capa d'idiomes i el `<html lang="ca">` és fix.
+L'app parla català i anglès. El català és la llengua font: les claus del diccionari anglès de
+`js/textos.js` són el text català tal com surt a la interfície, i `Textos.t()` hi busca la
+traducció. Si un text no en té, es queda en català, així que afegir textos nous no trenca res.
 
-Si algun dia s'hi volen afegir idiomes, el camí més curt i sense dependències és aquest:
-
-1. Crea `js/textos.js` amb un objecte per idioma
-   (`{ ca: { 'quadern.titol': 'Quadern', … }, en: { … } }`) i una funció `t(clau)` que torni
-   el text de l'idioma actiu i, si en falta, el del català.
-2. Substitueix els literals de `js/app.js` per `t('…')`.
-3. L'idioma actiu surt de `navigator.language` el primer cop i es desa a `localStorage`, amb
-   un selector a la capçalera per canviar-lo a mà.
-4. Posa l'idioma a `<html lang>` i tradueix també `manifest.json` (`name`, `short_name`) i
-   les `<meta>` de descripció i títol.
-5. Afegeix `js/textos.js` a `FITXERS` de `sw.js` i apuja `VERSIO`.
-
-Mentrestant, si només cal una altra llengua per a una persona concreta, val més fer una copia
-del repo i traduir-la allà que no pas ficar mitja capa d'idiomes a mitges.
+- **On es tria l'idioma.** El primer cop surt de `navigator.language` i es desa a
+  `localStorage` sota la clau `forcats-idioma`. El botó per canviar-lo és al panell de
+  **Connexió** (no a la capçalera: la capçalera ja va justa d'amplada en un mòbil).
+- **Com s'ha traduït.** Tot el text visible passa per `el()` d'`app.js`, que ja crida
+  `Textos.t()`, o pels `textContent` que hi ha escampats. Si afegeixes un text nou, escriu-lo
+  en català; si vols la traducció, afegeix-la al diccionari anglès.
+- **Els mòduls purs no es tradueixen.** `cadena.js` i `dades.js` retornen text català (noms
+  dels passos, avisos de validació, etiqueta dels passos forçats) perquè han de funcionar
+  també a Node. La traducció es fa en mostrar-ho, a `app.js`.
+- **Per afegir un idioma:** posa'l a `IDIOMES` de `textos.js`, afegeix-hi el diccionari i el
+  nom al botó del panell de Connexió.
+- L'únic text que queda només en català és el del `<noscript>`: no es pot traduir sense
+  JavaScript.

@@ -22,8 +22,9 @@
     var a = atributs || {};
     for (k in a) {
       if (a.hasOwnProperty(k)) {
-        if (k === 'text') { n.textContent = a[k]; }
+        if (k === 'text') { n.textContent = Textos.t(a[k]); }
         else if (k === 'class') { n.className = a[k]; }
+        else if (k === 'placeholder' || k === 'aria-label') { n.setAttribute(k, Textos.t(a[k])); }
         else { n.setAttribute(k, a[k]); }
       }
     }
@@ -65,6 +66,17 @@
 
   function fetchNavegador(url, opcions) { return window.fetch(url, opcions); }
 
+  /* El text de la capçalera i la meta no passen per el(), s'apliquen aquí. */
+  function aplicaIdioma() {
+    var subtitol = document.querySelector('#capcalera .subtitol');
+    if (subtitol) { subtitol.textContent = Textos.t(' — Receptari de fórmules per revelar els nostres rodets de pel·lícula'); }
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { meta.setAttribute('content', Textos.t('Forçats: quadern de revelats de negatiu amb cronòmetre i sons per a la cambra fosca.')); }
+    document.documentElement.setAttribute('lang', Textos.idioma());
+    var connexio = document.getElementById('connexio');
+    if (connexio) { connexio.textContent = Textos.t('Connexió'); }
+  }
+
   function estat(text) { barraEstat.textContent = text; }
 
   /* ---------- Dades ---------- */
@@ -96,9 +108,9 @@
   function sincronitza() {
     if (!cfg) { estat(''); return Promise.resolve(); }
     ultimaSync = Date.now();
-    estat('Sincronitzant…');
+    estat(Textos.t('Sincronitzant…'));
     return Sync.sincronitza(magatzem, cfg, fetchNavegador).then(function (r) {
-      estat(r.ok ? 'Sincronitzat.' : (MISSATGES[r.motiu] || MISSATGES.error));
+      estat(Textos.t(r.ok ? 'Sincronitzat.' : (MISSATGES[r.motiu] || MISSATGES.error)));
       return refresca();
     });
   }
@@ -131,8 +143,16 @@
     parts.push(mmss(f.temps));
     if (f.temperatura !== null && f.temperatura !== undefined) { parts.push(f.temperatura + '°C'); }
     var nc = Dades.comentarisVius(f).length;
-    if (nc) { parts.push(nc + (nc === 1 ? ' comentari' : ' comentaris')); }
+    if (nc) { parts.push(Textos.t(nc === 1 ? '{n} comentari' : '{n} comentaris', { n: nc })); }
     return parts.join(' · ');
+  }
+
+  /* Passos forçats amb el text de l'idioma actiu (el calcula Dades, que és pur). */
+  function textForcat(n) {
+    if (n === null || n === undefined) { return ''; }
+    if (n === 0) { return Textos.t('Sense forçar'); }
+    var clau = (n > 0 ? 'Forçat {n} ' : 'Estirat {n} ') + (Math.abs(n) <= 1 ? 'pas' : 'passos');
+    return Textos.t(clau, { n: Dades.textPassos(n) });
   }
 
   function pintaLlista() {
@@ -175,7 +195,7 @@
     llista.forEach(function (f) {
       var passos = Dades.passosForcats(isoNominal(f), f.isoRevelar);
       var etiquetes = [el('span', { class: 'etiqueta ' + f.estat, text: f.estat === 'provat' ? 'provat' : 'pendent' })];
-      if (passos) { etiquetes.push(el('span', { class: 'etiqueta forcat', text: Dades.etiquetaForcat(passos) })); }
+      if (passos) { etiquetes.push(el('span', { class: 'etiqueta forcat', text: textForcat(passos) })); }
       var targeta = el('button', { type: 'button', class: 'panell targeta', 'data-id': f.id }, [
         el('div', { class: 'titol', text: f.marca + (f.model ? ' ' + f.model : '') }),
         el('div', { class: 'detall', text: detall(f) }),
@@ -255,7 +275,7 @@
     isoR.value = f.isoRevelar === null ? '' : f.isoRevelar;
     var infoForcat = el('p', { id: 'info-forcat', class: 'info-forcat' });
     function actualitzaForcat() {
-      infoForcat.textContent = Dades.etiquetaForcat(Dades.passosForcats(enter(isoN.value), enter(isoR.value)));
+      infoForcat.textContent = textForcat(Dades.passosForcats(enter(isoN.value), enter(isoR.value)));
     }
     /* El forcat surt de l'ISO nominal (la caixa de la pel·licula) a l'ISO a
        revelar. Si l'ISO a revelar no s'ha tocat, segueix l'ISO nominal. */
@@ -311,7 +331,7 @@
     }
     desa.addEventListener('click', function () {
       var llistaErrors = Dades.valida(llegeixFormulari(f.comentaris));
-      if (llistaErrors.length) { errors.textContent = llistaErrors.join(' '); return; }
+      if (llistaErrors.length) { errors.textContent = llistaErrors.map(Textos.t).join(' '); return; }
       errors.textContent = '';
       /* Els comentaris es desen a part: agafem els mes recents del magatzem,
          per no perdre els que ha portat una sincronitzacio. */
@@ -329,7 +349,7 @@
     esborra.addEventListener('click', function () {
       if (!pendentEsborrar) {
         pendentEsborrar = true;
-        esborra.textContent = 'Segur? Torna a tocar';
+        esborra.textContent = Textos.t('Segur? Torna a tocar');
         return;
       }
       var baixa = Dades.novaFitxa(f);
@@ -393,7 +413,7 @@
         var esborra = el('button', { type: 'button', class: 'boto', text: 'Esborra' });
         var segur = false;
         esborra.addEventListener('click', function () {
-          if (!segur) { segur = true; esborra.textContent = 'Segur? Torna a tocar'; return; }
+          if (!segur) { segur = true; esborra.textContent = Textos.t('Segur? Torna a tocar'); return; }
           guarda(function (g) { return Dades.esborraComentari(g, c.id); });
         });
         zona.appendChild(el('div', { class: 'comentari' }, [
@@ -463,15 +483,15 @@
       var c = Cronometre.calcula(rev.estat, ara);
       var n = passos.length;
       if (rev.estat.acabat) {
-        etiqueta.textContent = 'Revelat acabat';
+        etiqueta.textContent = Textos.t('Revelat acabat');
         temps.textContent = '0:00';
         text.textContent = '';
         return;
       }
-      etiqueta.textContent = 'Pas ' + (c.index + 1) + '/' + n + ' · ' + c.pas.nom;
+      etiqueta.textContent = Textos.t('Pas {i}/{n} · {nom}', { i: c.index + 1, n: n, nom: Textos.t(c.pas.nom) });
       temps.textContent = mmss(c.restant);
-      text.textContent = c.pas.text;
-      pausa.textContent = c.pausat ? 'Reprèn' : 'Pausa';
+      text.textContent = Textos.t(c.pas.text);
+      pausa.textContent = Textos.t(c.pausat ? 'Reprèn' : 'Pausa');
     }
 
     function tic() {
@@ -488,7 +508,7 @@
       if (rev.estat.acabat) {
         window.clearInterval(rev.temporitzador);
         Vigilancia.allibera();
-        surt.textContent = 'Torna';
+        surt.textContent = Textos.t('Torna');
         pausa.className = 'boto amagat';
         seguent.className = 'boto amagat';
       }
@@ -509,7 +529,7 @@
     surt.addEventListener('click', function () {
       if (rev && !rev.estat.acabat && !pendentSortir) {
         pendentSortir = true;
-        surt.textContent = 'Segur? Torna a tocar';
+        surt.textContent = Textos.t('Segur? Torna a tocar');
         return;
       }
       pintaFitxa(f);
@@ -555,7 +575,7 @@
 
     desa.addEventListener('click', function () {
       if (!propietari.value.trim() || !repo.value.trim() || !token.value.trim()) {
-        missatge.textContent = 'Cal propietari, repo i token.';
+        missatge.textContent = Textos.t('Cal propietari, repo i token.');
         return;
       }
       desaCfg({ propietari: propietari.value.trim(), repo: repo.value.trim(),
@@ -583,11 +603,11 @@
       lector.onload = function () {
         var llista;
         try { llista = JSON.parse(lector.result); } catch (e) { llista = null; }
-        if (!Array.isArray(llista)) { missatge.textContent = 'El fitxer no és una llista de revelats vàlida.'; return; }
+        if (!Array.isArray(llista)) { missatge.textContent = Textos.t('El fitxer no és una llista de revelats vàlida.'); return; }
         magatzem.totes().then(function (locals) {
           return magatzem.fusiona(Dades.fusiona(locals, llista));
         }).then(refresca).then(function () {
-          missatge.textContent = 'Importats ' + llista.length + ' revelats.';
+          missatge.textContent = Textos.t('Importats {n} revelats.', { n: llista.length });
         });
       };
       lector.readAsText(fitxer);
@@ -605,6 +625,16 @@
     if (cfg && cfg.propietari && cfg.repo && cfg.token) {
       contingut.appendChild(el('div', { class: 'panell' }, [mostraQr, zonaQr]));
     }
+    var idioma = el('button', { id: 'idioma', type: 'button', class: 'boto',
+      text: Textos.idioma() === 'ca' ? 'English' : 'Català' });
+    idioma.addEventListener('click', function () {
+      Textos.posa(Textos.idioma() === 'ca' ? 'en' : 'ca');
+      window.location.reload();
+    });
+    contingut.appendChild(el('div', { class: 'panell' }, [
+      el('label', { text: 'Idioma' }),
+      el('div', {}, [idioma])
+    ]));
     contingut.appendChild(el('div', { class: 'panell' }, [
       el('label', { 'for': 'importa', text: 'Còpia en un fitxer' }),
       el('div', {}, [exporta]),
@@ -628,8 +658,7 @@
     rebutja.addEventListener('click', pintaLlista);
     contingut.appendChild(el('div', { class: 'panell', id: 'confirma-connexio' }, [
       el('h2', { text: 'Connectar amb GitHub?' }),
-      el('p', { text: 'Aquest enllaç vol connectar aquest aparell amb el repo privat ' + nova.propietari + '/' + nova.repo +
-        ' i substituirà la connexió actual, si n\'hi ha. Accepta només si l\'has generat tu des d\'un altre dels teus aparells.' })
+      el('p', { text: Textos.t('Aquest enllaç vol connectar aquest aparell amb el repo privat {repo} i substituirà la connexió actual, si n\'hi ha. Accepta només si l\'has generat tu des d\'un altre dels teus aparells.', { repo: nova.propietari + '/' + nova.repo }) })
     ]));
     contingut.appendChild(el('div', {}, [accepta, rebutja]));
   }
@@ -653,6 +682,7 @@
     navigator.serviceWorker.register('sw.js').then(null, function () { /* sense funcionament fora de linia */ });
   }
 
+  aplicaIdioma();
   document.getElementById('connexio').addEventListener('click', pintaConnexio);
 
   /* Demana al navegador que no esborri les dades en quedar-se sense espai o per inactivitat. */

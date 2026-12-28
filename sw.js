@@ -3,12 +3,13 @@
    per als fitxers de l'app. Les peticions a altres origens (api.github.com)
    no s'intercepten mai: la sincronitzacio va sempre directa a la xarxa. */
 
-var VERSIO = 'forcats-v9';
+var VERSIO = 'forcats-v10';
 var FITXERS = [
   './',
   'index.html',
   'estil.css',
   'manifest.json',
+  'js/textos.js',
   'js/cadena.js',
   'js/cronometre.js',
   'js/sons.js',
